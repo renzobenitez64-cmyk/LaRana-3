@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cbs3wtw28eod5"]
+
+[ext_resource type="Script" uid="uid://cc0bn2v5vnj0n" path="res://Systems/Player/Movement.gd" id="1_move"]
+[ext_resource type="Script" uid="uid://hc441dhrry7t" path="res://Systems/Player/LeanProne.gd" id="2_lean"]
+[ext_resource type="Script" uid="uid://njdd5fuqytxs" path="res://Systems/Combat/RaycastShoot.gd" id="3_shoot"]
+[ext_resource type="Script" uid="uid://d1q66xho67vmj" path="res://Systems/Stats/Health.gd" id="4_health"]
+[ext_resource type="Script" uid="uid://cd3mpqn7tvmkn" path="res://Systems/Stats/Currency.gd" id="5_cash"]
+[ext_resource type="Script" uid="uid://doglxg5hm4pmv" path="res://Systems/Stats/Tracker.gd" id="6_track"]
+[ext_resource type="Script" uid="uid://dgynrby47em4q" path="res://Systems/Combat/BulletPenetration.gd" id="7_pen"]
+[ext_resource type="Script" uid="uid://cqlwn2tiuu7fy" path="res://Systems/Combat/LifecardWeapon.gd" id="8_weapon"]
+[ext_resource type="PackedScene" uid="uid://2fp0k2dmt8d1" path="res://Ch15_nonPBR.fbx" id="9_wi0c6"]
+[ext_resource type="Script" uid="uid://cq7lg1paeb8qo" path="res://orbit_pivot.gd" id="10_3tkgg"]
+[ext_resource type="Script" uid="uid://c5owgeihkbntl" path="res://camera_toggle.gd" id="10_hp6x6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=1352497972 groups=["player"]]
+script = ExtResource("1_move")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=390811739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Stats" type="Node" parent="." unique_id=2055291115]
+
+[node name="Health" type="Node" parent="Stats" unique_id=1920376261]
+script = ExtResource("4_health")
+
+[node name="Currency" type="Node" parent="Stats" unique_id=2061534298]
+script = ExtResource("5_cash")
+
+[node name="Tracker" type="Node" parent="Stats" unique_id=876050811]
+script = ExtResource("6_track")
+
+[node name="LeanProne" type="Node3D" parent="." unique_id=1995467579]
+script = ExtResource("2_lean")
+
+[node name="Camera3D" type="Camera3D" parent="LeanProne" unique_id=806643635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -0.15)
+
+[node name="Combat" type="Node3D" parent="LeanProne/Camera3D" unique_id=720758472]
+
+[node name="RaycastShoot" type="RayCast3D" parent="LeanProne/Camera3D/Combat" unique_id=1925628151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+script = ExtResource("3_shoot")
+
+[node name="CombatLogic" type="Node" parent="." unique_id=654376844]
+
+[node name="BulletPenetration" type="Node" parent="CombatLogic" unique_id=944970076]
+script = ExtResource("7_pen")
+
+[node name="LifecardWeapon" type="Node" parent="CombatLogic" unique_id=756560324]
+script = ExtResource("8_weapon")
+
+[node name="Ch15_nonPBR" parent="." unique_id=1695489589 instance=ExtResource("9_wi0c6")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
+
+[node name="OrbitPivot" type="Node3D" parent="." unique_id=828600067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("10_3tkgg")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="OrbitPivot" unique_id=644215667]
+spring_length = 2.5
+
+[node name="TestCamera" type="Camera3D" parent="OrbitPivot/SpringArm3D" unique_id=1624455492]
+current = true
+
+[node name="CameraToggle" type="Node" parent="." unique_id=497053396]
+script = ExtResource("10_hp6x6")
